@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boda de Guiselle y Julio</title>
+<meta property="og:title" content="Guiselle & Julio · 20 de marzo de 2027">
+<meta property="og:image" content="assets/1.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--olivo:#5b6337;--hoja:#8a9262;--tinta:#33371f;--oro:#a8863f;--papel:#fbfaf5;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',sans-serif;--script:'Parisienne',cursive;
+--grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='.2'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{color:var(--tinta);font:1.3rem/1.65 var(--serif);text-align:center;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:#eef0e7 url(assets/fondo.jpg) center/cover}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+h2{font:400 3rem/1.15 var(--script);color:var(--olivo);margin-bottom:18px}
+h3{font-weight:500;font-size:1.6rem;line-height:1.2}
+section{padding:70px 24px}
+.wrap{max-width:620px;margin:auto}
+.label{font:500 .76rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--olivo);margin:26px 0 4px}
+.olivo{background:rgba(91,99,55,.95);color:#fff}
+.olivo h2,.olivo .label{color:#fff}
+.btn{display:inline-flex;gap:9px;align-items:center;justify-content:center;margin-top:16px;padding:14px 26px;border:1px solid var(--olivo);border-radius:40px;background:var(--olivo);color:#fff;font:500 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.olivo .btn{background:var(--papel);color:var(--olivo);border-color:var(--papel)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.card{background:rgba(251,250,245,.88);border:1px solid rgba(168,134,63,.45);padding:34px 22px;margin-top:30px}
+.rv{opacity:0;transform:translateY(24px);transition:1s}.rv.in{opacity:1;transform:none}
+
+/* Sobre de papel */
+#intro{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:var(--grano),#e4e6da;transition:opacity .9s,visibility .9s}
+#intro.out{opacity:0;visibility:hidden}
+#env{position:relative;width:min(92vw,430px);height:min(78vh,600px);border:0;cursor:pointer;background:var(--grano),#fdfcf8;box-shadow:0 24px 60px rgba(50,55,30,.3);perspective:1200px;font-family:var(--serif);color:var(--tinta)}
+#env i.p{position:absolute;inset:0;background:var(--grano),#fdfcf8;background-blend-mode:multiply}
+.izq{clip-path:polygon(0 0,52% 50%,0 100%);filter:brightness(.975)}
+.der{clip-path:polygon(100% 0,48% 50%,100% 100%);filter:brightness(.975)}
+.aba{clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.solapa{position:absolute;left:0;top:0;width:100%;height:56%;transform-origin:top;transition:transform 1s ease-in-out;filter:drop-shadow(0 5px 7px rgba(50,55,30,.22));z-index:2}
+.solapa i.p{clip-path:polygon(0 0,100% 0,50% 100%)}
+.sello{position:absolute;left:50%;top:56%;z-index:3;width:104px;height:104px;margin:-52px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#8d9563,#535a31);color:#f6f0da;font:2.2rem var(--script);box-shadow:0 5px 12px rgba(0,0,0,.3),inset 0 0 0 7px rgba(255,255,255,.12);transition:opacity .4s}
+.para{position:absolute;top:66%;left:0;right:0;z-index:3;font:2.5rem var(--script);color:var(--olivo)}
+.toca{position:absolute;bottom:22px;left:0;right:0;z-index:3;font-style:italic;font-size:1.15rem}
+.abierto .solapa{transform:rotateX(178deg)}.abierto .sello{opacity:0}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 24px 9vh;color:#fff;background:linear-gradient(rgba(20,24,10,.05) 45%,rgba(20,24,10,.75)),url(assets/1.jpg) center/cover;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero h1{font:400 clamp(3.8rem,17vw,7.5rem)/1.1 var(--script)}
+.fecha{font-size:1.5rem;letter-spacing:.14em}
+
+.foto{max-width:680px;margin:0 auto;padding:12px 18px}
+.foto img,.gal img{width:100%;height:auto;cursor:zoom-in;border:6px solid var(--papel);box-shadow:0 8px 24px rgba(50,55,30,.18)}
+.gal{max-width:680px;margin:auto;columns:2;column-gap:12px}.gal img{margin-bottom:12px;break-inside:avoid}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:330px;margin:12px auto;font:.9rem var(--sans)}
+.cal>*{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.cal .hl{background:var(--papel);color:var(--olivo);font-weight:500;outline:2px solid var(--oro);outline-offset:2px}
+.count{display:flex;justify-content:center;gap:22px;margin:26px 0 8px}
+.count b{display:block;font-size:2.8rem;font-weight:400;line-height:1}
+.count span{font:.65rem var(--sans);letter-spacing:.15em;text-transform:uppercase}
+.map{width:100%;height:250px;border:0;margin-top:18px}
+.tl{list-style:none;max-width:420px;margin:auto;text-align:left}
+.tl li{position:relative;padding:0 0 26px 56px}
+.tl li::before{content:"";position:absolute;left:18px;top:0;bottom:0;border-left:1px solid var(--oro)}
+.tl li:last-child::before{display:none}
+.tl i{position:absolute;left:0;top:0;width:37px;height:37px;border-radius:50%;background:var(--olivo);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.tl time{font:500 .8rem var(--sans);letter-spacing:.14em;color:var(--olivo)}
+.tl small{display:block;font-size:1.05rem;font-style:italic}
+.qr{width:160px;margin:22px auto 0;padding:8px;background:#fff}
+input,select,textarea{width:100%;margin:8px 0;padding:11px;border:1px solid var(--hoja);background:#fff;font:1.15rem var(--serif);color:var(--tinta)}
+#pass{display:none;border-bottom:1px dashed var(--oro);margin-bottom:18px;padding-bottom:18px}
+footer{padding:40px;background:var(--tinta);color:#fff;font:.65rem var(--sans);letter-spacing:.4em;text-transform:uppercase}
+#audio{position:fixed;right:16px;bottom:16px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid var(--oro);background:var(--papel);color:var(--olivo);display:none;cursor:pointer}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(20,22,12,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#lb img{max-width:94%;max-height:92vh}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+
+/* Diseño v2 */
+section{padding:52px 18px}
+.card{position:relative;border-radius:240px 240px 18px 18px;padding:76px 26px 44px;background:rgba(255,253,248,.92);border:1px solid var(--oro);box-shadow:0 18px 45px rgba(70,80,40,.16)}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(168,134,63,.4);border-radius:inherit;pointer-events:none}
+.card>*{position:relative}
+h2{font-size:clamp(2.3rem,9vw,3.2rem)}
+h2::after{content:"❦";display:block;font:1.2rem var(--serif);color:var(--oro);margin-top:2px}
+.label{font:italic 1.15rem var(--serif);letter-spacing:0;text-transform:none;color:var(--oro)}
+.olivo{margin:30px 12px;border-radius:240px 240px 18px 18px;padding-top:80px;background:linear-gradient(165deg,#737c4a,#474f2a);outline:1px solid var(--oro);outline-offset:-9px}
+.btn{margin:14px 4px 0;box-shadow:0 8px 18px rgba(70,80,40,.22);background-image:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);background-size:250% 100%;animation:brillo 4s infinite}
+@keyframes brillo{from{background-position:150% 0}55%,to{background-position:-60% 0}}
+.foto{max-width:560px;padding:14px 22px}
+.foto img{padding:7px;border:1px solid var(--oro);background:var(--papel);border-radius:14px}
+/* portada */
+.hero{align-items:center;overflow:hidden}
+.hero h1{display:flex;flex-direction:column;align-items:center;line-height:1.15;font-size:clamp(4.2rem,19vw,8rem)}
+.n,.y,.hero .fecha{opacity:0}
+.y{display:flex;align-items:center;gap:18px;font:italic 500 2.8rem/1 var(--serif);color:#f3dfa8}
+.y::before,.y::after{content:"";width:60px;height:1px;background:#f3dfa8}
+.go .n{animation:sube 1.6s .5s forwards}.go .n2{animation-delay:1.3s}
+.go .y{animation:sube 1s .9s forwards}
+.go .fecha{animation:sube 1s .2s forwards}.go .fecha~.fecha{animation-delay:2s}
+@keyframes sube{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+/* sobre */
+.sello{font-size:1.7rem}
+.carta{position:absolute;left:8%;right:8%;top:28%;z-index:5;padding:42px 10px;background:#fffdf8;border:1px solid var(--oro);box-shadow:0 12px 30px rgba(0,0,0,.2);opacity:0;transform:translateY(90px) scale(.85);transition:1s .6s}
+.carta em{display:block;font:2.4rem var(--script);color:var(--olivo)}
+.abierto .carta{opacity:1;transform:translateY(-40px)}
+.abierto .para,.abierto .toca{opacity:0}
+/* entradas */
+.rv{transform:translateY(60px) scale(.96);filter:blur(8px);transition:1.2s cubic-bezier(.2,.8,.2,1)}
+.rv.in{filter:none}
+.card>*,.olivo .wrap>*{opacity:0;transform:translateY(22px);transition:opacity .9s var(--d),transform .9s var(--d)}
+.card.in>*,.olivo .in>*{opacity:1;transform:none}
+.tl li{opacity:0;transform:translateX(-35px);transition:.8s var(--d)}
+.in .tl li{opacity:1;transform:none}
+.cal .hl{animation:late 1.6s infinite}
+@keyframes late{50%{transform:scale(1.18);box-shadow:0 0 18px #f3dfa8}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.n,.y,.hero .fecha,.card>*,.olivo .wrap>*,.tl li{opacity:1;transform:none}.rv{filter:none}}
+
+/* v3 */
+:root{--foil:linear-gradient(100deg,#8a6a24 20%,#b8933f 38%,#f1dc9c 50%,#b8933f 62%,#8a6a24 80%)}
+.card,.olivo{border-radius:6px}
+.card{padding:54px 30px 46px;outline:1px solid rgba(168,134,63,.55);outline-offset:6px;overflow-wrap:break-word}
+.card::before{inset:9px}
+.olivo{margin:36px 18px;padding:60px 26px;outline:1px solid var(--oro);outline-offset:-10px;box-shadow:0 20px 45px rgba(50,60,25,.28)}
+.olivo .wrap{min-width:0}
+h2{font-size:clamp(2.1rem,8.5vw,3.1rem);line-height:1.45;padding:0 6px}
+.card h2,.card>h2{background:var(--foil) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out infinite alternate}
+.olivo h2{color:#f3e3b0}
+h2::after{content:"";display:block;width:130px;height:14px;margin:6px auto 0;background:linear-gradient(45deg,transparent 35%,var(--oro) 36% 64%,transparent 65%) center/12px 12px no-repeat,linear-gradient(90deg,transparent,var(--oro) 35%,transparent 42% 58%,var(--oro) 65%,transparent) center/100% 1px no-repeat}
+@keyframes foil{to{background-position:100% 0}}
+.label{font:500 .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8a6a24;line-height:1.8}
+.olivo .label{color:#f3e3b0}
+.btn{max-width:100%;flex-wrap:wrap;white-space:normal;line-height:1.6;letter-spacing:.1em;border:1px solid #c9a855;border-radius:3px;animation:none;background-image:none}
+.crest{display:flex;align-items:center;justify-content:center;gap:16px;width:128px;height:128px;margin:0 auto 26px;border-radius:50%;border:1px solid var(--oro);outline:1px solid var(--oro);outline-offset:5px;font:2.7rem var(--script);color:var(--olivo)}
+.crest i{width:1px;height:58px;background:var(--oro);transform:rotate(22deg)}
+.tonos{display:flex;justify-content:center;gap:30px;margin:20px 0 34px}
+.tonos span{width:54px;height:54px;border-radius:50%;border:1px solid var(--oro);outline:1px solid var(--oro);outline-offset:4px;position:relative;margin-bottom:8px}
+.tonos span{font-size:0}.tonos span::after{content:"Novia";position:absolute;top:62px;left:-10px;right:-10px;font:italic 1rem var(--serif)}
+.tonos span+span::after{content:"Damas"}
+.count{gap:8px;margin-top:30px}
+.count div{flex:1;max-width:74px;min-width:0;padding:12px 0;border:1px solid #c9a855;border-radius:40px}
+.count b{font-size:2rem}.count span{letter-spacing:.06em;font-size:.58rem}
+.foto img{border-radius:2px;padding:10px;outline:1px solid var(--oro);outline-offset:5px;box-shadow:0 18px 40px rgba(50,60,25,.25)}
+.marco{position:absolute;inset:14px;border:1px solid rgba(241,220,156,.8);outline:1px solid rgba(241,220,156,.4);outline-offset:-7px;pointer-events:none}
+.hero{position:relative;padding:40px 30px 10vh}
+.hero h1{width:100%;font-size:clamp(3.4rem,17vw,7.5rem);line-height:1.4}
+.hero h1 .n{display:block;padding:0 .15em}
+.fecha{max-width:100%;font-size:1.3rem}
+.sello{background:radial-gradient(circle at 35% 30%,#f1dc9c,#b8933f 55%,#85661f);color:#fffaf0;white-space:nowrap}
+.solapa i.p{box-shadow:inset 0 0 0 1px #c9a855}
+.carta em{font-size:clamp(1.7rem,7.5vw,2.4rem);line-height:1.5}
+.cal{width:100%}
+.libro textarea{resize:vertical;line-height:32px;padding:0 12px;border:0;background:repeating-linear-gradient(transparent 0 31px,rgba(168,134,63,.45) 31px 32px);background-attachment:local;font:italic 1.2rem/32px var(--serif)}
+</style>
+</head>
+<body class="locked">
+<audio id="bg" loop src="assets/song.mp3"></audio>
+<div id="lb" onclick="this.style.display='none'"><img id="lbi" alt="Foto ampliada"></div>
+
+<div id="intro">
+  <button id="env" onclick="openInv()" aria-label="Abrir invitación">
+    <i class="p izq"></i><i class="p der"></i><i class="p aba"></i>
+    <span class="solapa"><i class="p"></i></span>
+    <span class="sello">G · J</span><span class="carta"><em>Guiselle y Julio</em>20 · 03 · 2027</span>
+    <span class="para">Nuestra boda</span>
+    <span class="toca">Toca el sobre para abrir</span>
+  </button>
+</div>
+<button id="audio" onclick="toggleAudio()" aria-label="Música"><i class="fa-solid fa-music"></i></button>
+
+<main>
+<header class="hero">
+  <i class="marco"></i>
+  <p class="fecha">Nos casamos</p>
+  <h1 aria-label="Guiselle y Julio"><span class="n">Guiselle</span><span class="y">y</span><span class="n n2">Julio</span></h1>
+  <p class="fecha">20 · 03 · 2027</p>
+</header>
+
+<section><div class="wrap card rv">
+  <div class="crest" aria-hidden="true"><span>G</span><i></i><span>J</span></div>
+  <p><em>Con la bendición de Dios y de nuestros padres, queremos compartir contigo el día en que uniremos nuestras vidas.</em></p>
+  <p class="label">Padres de la novia</p><p>Martín Gómez Rojas<br>Matilde Huerta Ayón</p>
+  <p class="label">Padres del novio</p><p>Julio Rodríguez Gómez<br>Alberta Pérez Ponce</p>
+</div></section>
+
+<div class="foto rv"><img src="assets/2.jpg" alt="Guiselle y Julio"></div>
+
+<section><div class="wrap card rv">
+  <h2>Nuestros padrinos</h2>
+  <p class="label">Velación y lazo</p><p>Antero González Castellanos<br>Denisse Elizabeth Miramontes Huerta</p>
+  <p class="label">Matrimonio y anillos</p><p>Armando Arteaga Villaseñor<br>Neli Guadalupe Virgen Pérez</p>
+  <p class="label">Arras</p><p>Pedro Antonio Covarrubias Huerta<br>Aida Guadalupe Covarrubias Huerta</p>
+  <p class="label">Libro y rosario</p><p>Nadia Lourdes Soto Pérez</p>
+  <p class="label">Ramo</p><p>Claudia Rosaura Virgen Pérez</p>
+  <p class="label">Damas de honor</p><p>Alexia Cristina Gómez Portugal Rodríguez<br>Rebeca Maeda Gutiérrez<br>Yanireth López Arellano</p>
+</div></section>
+
+<div class="foto rv"><img src="assets/3.jpg" alt=""></div>
+
+<section class="olivo"><div class="wrap rv">
+  <h2>Reserva la fecha</h2>
+  <p>Sábado 20 de marzo de 2027</p>
+  <p class="label">Marzo 2027</p>
+  <div class="cal" id="cal"><b>D</b><b>L</b><b>M</b><b>M</b><b>J</b><b>V</b><b>S</b></div>
+  <div class="count" id="count">
+    <div><b id="d">00</b><span>Días</span></div><div><b id="h">00</b><span>Horas</span></div><div><b id="m">00</b><span>Min</span></div><div><b id="s">00</b><span>Seg</span></div>
+  </div>
+  <button class="btn" onclick="ics()"><i class="fa-regular fa-calendar-plus"></i> Agregar al calendario</button>
+</div></section>
+
+<section><div class="wrap card rv">
+  <h2>Ceremonia religiosa</h2>
+  <h3>Parroquia San Antonio de Padua</h3><p>5:30 p.m.</p>
+  <iframe class="map" loading="lazy" title="Mapa de la ceremonia" src="https://maps.google.com/maps?cid=4804105841751679220&output=embed"></iframe>
+  <a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x842736e2c470d0fb:0x42ab9ccf50fce0f4?entry=s&sa=X&ved=2ahUKEwi-odC95PaYAxXpJkQIHW1RJ-sQ4kB6BAgWEAA&hl=es"><i class="fa-solid fa-location-dot"></i> Cómo llegar</a>
+</div></section>
+
+<div class="foto rv"><img src="assets/4.jpg" alt=""></div>
+
+<section><div class="wrap card rv">
+  <h2>Recepción</h2>
+  <h3>Salón de Eventos Las Marías</h3><p>7:30 p.m.</p>
+  <iframe class="map" loading="lazy" title="Mapa de la recepción" src="https://maps.google.com/maps?cid=16035087626571249760&output=embed"></iframe>
+  <a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x842737fad2108669:0xde88133d240a7860?entry=s&sa=X&ved=2ahUKEwif-9jY5PaYAxUSnisGHesnClAQ4kB6BAgEEAA&hl=es"><i class="fa-solid fa-location-dot"></i> Cómo llegar</a>
+</div></section>
+
+<div class="foto rv"><img src="assets/5.jpg" alt=""></div>
+
+<section><div class="wrap card rv">
+  <h2>Itinerario</h2>
+  <ul class="tl">
+    <li><i class="fa-solid fa-church"></i><time>5:30 p.m.</time><p>Ceremonia religiosa</p><small>Parroquia San Antonio de Padua</small></li>
+    <li><i class="fa-solid fa-champagne-glasses"></i><time>7:30 p.m.</time><p>Cóctel de bienvenida</p><small>Recepción con cócteles</small></li>
+    <li><i class="fa-solid fa-star"></i><time>8:00 p.m.</time><p>Recepción</p><small>Celebración de lujo en Las Marías</small></li>
+    <li><i class="fa-solid fa-heart"></i><time>8:30 p.m.</time><p>Baile de los novios</p><small>Nuestro baile bajo las estrellas</small></li>
+    <li><i class="fa-solid fa-utensils"></i><time>9:00 p.m.</time><p>Cena</p><small>Cena de gala</small></li>
+    <li><i class="fa-solid fa-music"></i><time>10:00 p.m.</time><p>Baile general</p><small>¡A bailar todos!</small></li>
+  </ul>
+</div></section>
+
+<div class="foto rv"><img src="assets/6.jpg" alt=""></div>
+
+<section><div class="wrap card rv">
+  <h2>Código de vestimenta</h2>
+  <h3>Formal</h3>
+  <div class="tonos"><span style="background:#fff">Novia</span><span style="background:#7d8a55">Damas</span></div>
+  <p>El color blanco está reservado para la novia.<br>El color verde está reservado para las damas.</p>
+</div></section>
+
+<div class="foto rv"><img src="assets/7.jpg" alt=""></div>
+
+<section><div class="wrap card rv">
+  <h2>Mesa de regalos</h2>
+  <p>Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros:</p>
+  <a class="btn" target="_blank" rel="noopener" href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60091456"><i class="fa-solid fa-gift"></i> Ver mesa en Liverpool</a>
+  <p class="label"><i class="fa-regular fa-envelope"></i> Lluvia de sobres</p>
+  <p>Habrá un cofre para sobres. Gracias por su cariño.</p>
+</div></section>
+
+<div class="foto rv"><img src="assets/8.jpg" alt=""></div>
+
+<section><div class="wrap card rv">
+  <h2>Hospedaje</h2>
+  <p>Para quienes nos visitan de fuera:</p>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Las+Palomas+Tepic"><i class="fa-solid fa-hotel"></i> Hotel Las Palomas</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+City+Express+Tepic"><i class="fa-solid fa-hotel"></i> City Express Tepic</a>
+</div></section>
+
+<div class="foto rv"><img src="assets/9.jpg" alt=""></div>
+
+<section class="olivo"><div class="wrap rv">
+  <h2>Nuestra playlist</h2>
+  <p>Agrega las canciones que quieres bailar con nosotros.</p>
+  <iframe style="border:0;border-radius:12px;margin-top:20px" src="https://open.spotify.com/embed/playlist/3yLK8hR3d8GT6BHNR2ZtpW?utm_source=generator&si=03ff833bf15c48b5" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist"></iframe>
+  <a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/3yLK8hR3d8GT6BHNR2ZtpW?si=89e8045819bd4a41&pt=dff99b005be007b5bae18be8e6410d1a"><i class="fa-brands fa-spotify"></i> Agregar canciones</a>
+  <h2 style="margin-top:60px">Galería en vivo</h2>
+  <p>Comparte con nosotros tus fotos y videos de la boda.</p>
+  <img class="qr" alt="QR de la galería" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F19Zx3p1fn3VwGWwmIPCytCkLEQ4Q1W3q1%3Fusp%3Dsharing">
+  <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/19Zx3p1fn3VwGWwmIPCytCkLEQ4Q1W3q1?usp=sharing"><i class="fa-brands fa-google-drive"></i> Subir mis fotos</a>
+</div></section>
+
+<div class="foto rv" style="padding-top:60px"><img src="assets/10.jpg" alt=""></div>
+
+<section><div class="wrap card rv">
+  <h2>Confirma tu asistencia</h2>
+  <div id="pass"><p class="label">Pase personal</p><h3 id="gname"></h3><p>Lugares reservados: <b id="gpass"></b></p></div>
+  <input id="rn" placeholder="Tu nombre completo" aria-label="Nombre completo">
+  <select id="ra" aria-label="Respuesta"></select>
+  <p class="label">Envía tu confirmación por WhatsApp a</p>
+  <button class="btn" onclick="sendRSVP('523111028387')"><i class="fa-brands fa-whatsapp"></i> La novia</button>
+  <button class="btn" onclick="sendRSVP('523111089268')"><i class="fa-brands fa-whatsapp"></i> El novio</button>
+  <p style="margin-top:14px"><em>Confirma antes del 20 de febrero de 2027</em></p>
+</div></section>
+<section><div class="wrap card rv libro">
+  <h2>Libro de firmas</h2>
+  <p>Déjanos unas palabras para recordar este día por siempre.</p>
+  <input id="fn" placeholder="Tu nombre" aria-label="Tu nombre">
+  <textarea id="fm" rows="6" placeholder="Con cariño para Guiselle y Julio…" aria-label="Tu mensaje"></textarea>
+  <p class="label">Enviar mi firma por WhatsApp a</p>
+  <button class="btn" onclick="firmar('523111028387')"><i class="fa-solid fa-feather"></i> La novia</button>
+  <button class="btn" onclick="firmar('523111089268')"><i class="fa-solid fa-feather"></i> El novio</button>
+</div></section>
+</main>
+<footer>Invytia VIP Design</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const EVENT=new Date("2027-03-20T17:30:00-07:00"); // hora de Tepic
+
+/* PASES NOMINALES  ->  id: ["Familia", pases]   Link: .../?id=1  */
+const GUESTS={
+};
+
+const id=new URLSearchParams(location.search).get('id'), G=GUESTS[id];
+const opt=(v,t)=>$('ra').add(new Option(t,v));
+opt('','Selecciona tu respuesta');
+if(G){
+  $('pass').style.display='block';$('gname').textContent=G[0];$('gpass').textContent=G[1];$('rn').style.display='none';
+  for(let i=G[1];i>0;i--)opt(i,i===1?'Asistirá 1 persona':`Asistiremos ${i} personas`);
+}else opt('si','¡Sí, asistiré con gusto!');
+opt(0,'Lamentablemente no podré asistir');
+
+function firmar(wa){
+  const n=$('fn').value.trim(),m=$('fm').value.trim();
+  if(!n||!m){alert('Escribe tu nombre y tu mensaje.');return}
+  open(`https://wa.me/${wa}?text=${encodeURIComponent(`Libro de firmas · Guiselle y Julio\n\n"${m}"\n\n— ${n}`)}`,'_blank');
+}
+function sendRSVP(wa){
+  const v=$('ra').value,n=G?G[0]:$('rn').value.trim();
+  if(!n||v===''){alert('Escribe tu nombre y selecciona tu respuesta.');return}
+  const r=v==='0'?'❌ No podré asistir':G?`✅ Confirmamos ${v} de ${G[1]} lugares`:'✅ Sí asistiré con gusto';
+  open(`https://wa.me/${wa}?text=${encodeURIComponent(`¡Hola! Soy *${n}*. Mi respuesta para la boda de Guiselle y Julio:\n${r}`)}`,'_blank');
+}
+
+
+document.querySelectorAll('.card,.olivo .wrap').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',Math.min(i*.12,1.4)+'s')));
+document.querySelectorAll('.tl li').forEach((e,i)=>e.style.setProperty('--d',.4+i*.2+'s'));
+const audio=$('bg'),ab=$('audio');
+const icon=()=>ab.firstElementChild.className='fa-solid '+(audio.paused?'fa-music':'fa-pause');
+function toggleAudio(){audio.paused?audio.play().then(icon).catch(()=>{}):(audio.pause(),icon())}
+function openInv(){
+  if($('env').classList.contains('abierto'))return;
+  $('env').classList.add('abierto');
+  audio.volume=.7;audio.play().then(icon).catch(()=>{});
+  setTimeout(()=>{$('intro').classList.add('out');document.body.classList.remove('locked');ab.style.display='block';document.querySelector('.hero').classList.add('go')},2600);
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.querySelectorAll('.foto img,.gal img').forEach(i=>i.onclick=()=>{$('lbi').src=i.src;$('lb').style.display='flex'});
+
+/* Marzo 2027 inicia en lunes */
+let c='<span></span>';for(let d=1;d<=31;d++)c+=`<span class="${d===20?'hl':''}">${d}</span>`;$('cal').insertAdjacentHTML('beforeend',c);
+
+function tick(){
+  const t=EVENT-new Date();
+  if(t<0){$('count').textContent='¡Llegó el gran día!';return}
+  const p=n=>String(Math.floor(n)).padStart(2,'0');
+  $('d').textContent=p(t/864e5);$('h').textContent=p(t%864e5/36e5);$('m').textContent=p(t%36e5/6e4);$('s').textContent=p(t%6e4/1e3);
+  setTimeout(tick,1000);
+}
+tick();
+
+function ics(){
+  const c=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invytia//ES','BEGIN:VEVENT','UID:guiselle-julio-2027@invytia','DTSTAMP:20261229T000000Z','DTSTART:20270321T003000Z','DTEND:20270321T090000Z','SUMMARY:Boda de Guiselle y Julio','LOCATION:Parroquia San Antonio de Padua','DESCRIPTION:Ceremonia 5:30 p.m. Recepción 7:30 p.m. en Salón de Eventos Las Marías.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));
+  a.download='Boda_Guiselle_y_Julio.ics';a.click();
+}
+</script>
+</body>
+</html>
